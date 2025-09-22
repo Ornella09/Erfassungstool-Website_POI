@@ -1,0 +1,487 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Myanmar Text", sans-serif;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f5f5;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 0;
+    box-shadow: none;
+    overflow-y: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo img {
+    max-height: 70px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    flex-grow: 1;
+}
+
+.search-wrapper input {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 0 10px;
+    font-size: 16px;
+    height: 100%;
+    border-radius: 8px;
+}
+
+.search-container .search-btn,
+.search-container .filter-btn {
+    background-color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    height: 37px;
+}
+
+.search-container .search-btn img {
+    width: 16px;
+    height: 16px;
+    border: none;
+    background: none;
+    padding: 0;
+}
+
+.search-container .filter-btn img {
+    width: 30px;
+    height: 30px;
+}
+
+.tags {
+    margin: 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.tags a {
+    text-decoration: none;
+    color: #003366;
+    margin: 0 10px;
+    font-size: 14px;
+    transition: border-bottom 0.3s ease;
+}
+
+.tags a:hover {
+    border-bottom: 2px solid #003366;
+}
+
+.add-btn {
+    background-color: #003366;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.add-btn:hover {
+    background-color: #002244;
+}
+
+.topics-container h2 {
+    background-color: #003366;
+    color: #fff;
+    border-radius: 8px 8px 0 0;
+    padding: 20px 10px;
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+.topics-container {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    width: 100%;
+}
+
+.topics-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.topics-table thead th {
+    background-color: #e0e0e0;
+    padding: 10px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.topics-table thead th select {
+    width: 100%;
+    padding: 5px;
+    border: none;
+    background-color: transparent;
+    font-size: 16px;
+}
+
+.topics-table thead th .download-icon {
+    width: 30px;
+    height: 30px;
+    vertical-align: middle;
+}
+
+.topics-table tbody tr {
+    border-bottom: 1px solid #ccc;
+}
+
+.topics-table tbody td {
+    padding: 10px;
+    font-size: 14px;
+    text-align: left;
+    vertical-align: middle;
+    word-wrap: break-word;
+    white-space: normal;
+    font-weight: normal;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    display: inline-block;
+    text-align: center;
+    width: 100px;
+}
+
+.status.draft {
+    background-color: #CDCECC;
+    color: #000;
+}
+
+.status.complete {
+    background-color: #353535;
+    color: #fff;
+}
+
+.status.assigned {
+    background-color: #EEEEEE;
+    color: #000;
+}
+
+.edit-btn,
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.edit-btn img,
+.delete-btn img {
+    width: 25px;
+    height: 25px;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content */
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto; /* 5% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 50%; /* Adjust as needed */
+    max-height: 90%; /* Allow scrolling if content is too tall */
+    overflow-y: auto; /* Enable vertical scrolling */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+
+/* The Close Button */
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Additional styling */
+.modal-body {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Ensure content wraps */
+}
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-upload img {
+    width: 150px; /* Adjust as needed */
+    height: 150px; /* Adjust as needed */
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.tag-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px; /* Space between tag items */
+}
+
+.tag-item {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Adjust gap as needed */
+}
+
+.add-tag-btn {
+    background-color: #f9f9f9;
+    color: #000;
+    border: 1px solid #ccc;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 16px; /* Adjust font size as needed */
+}
+
+.add-tag-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.tag-input {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px;
+    background-color: #f9f9f9;
+}
+
+.right-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.modal-label {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.modal-textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    height: 60px; /* Adjust as needed */
+}
+
+.large-textarea {
+    height: 150px; /* Larger height for the Abschnitt hinzufügen text area */
+}
+
+.sections-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-section-btn {
+    background-color: #f9f9f9;
+    color: #000;
+    border: 1px solid #ccc;
+    padding: 10px; /* Increased padding to make the button larger */
+    cursor: pointer;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 20px; /* Increased font size for a larger button */
+}
+
+.add-section-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.additional-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.save-btn {
+    background-color: #e0e0e0;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 20px;
+    font-size: 16px; /* Adjust font size as needed */
+}
+
+.save-btn:hover {
+    background-color: #d0d0d0;
+}
+
+.error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

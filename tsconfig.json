@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": ["DOM", "ES2015"],
+    "module": "commonjs",
+    "rootDir": "./Typescript",
+    "outDir": "./.idea",
+    "strict": true,
+    "esModuleInterop": true
+  },
+  "include": ["Typescript/**/*.ts"]
+}
